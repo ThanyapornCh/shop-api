@@ -4,7 +4,7 @@ import { authenticate, requireAdmin } from "../middlewares/auth.middleware";
 
 const router = Router();
 
-router.get("/users", auth.getAllUsers);
+router.get("/users",requireAdmin, authenticate, auth.getAllUsers);
 
 router.post("/login", auth.login);
 router.post("/register", auth.register);

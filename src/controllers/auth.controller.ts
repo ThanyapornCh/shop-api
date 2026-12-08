@@ -1,12 +1,13 @@
 import { NextFunction, Request, Response } from "express";
 import { sendJSON, sendCreated, sendOne, sendList } from "../utils/response";
 import { hashPassword, comparePassword } from "../utils/password";
-import { UserModel } from "../models/user.model";
 import { signToken } from "../utils/jwt";
+
+import { UserModel } from "../models/user.model";
 
 
 // TODO: หา user -> comparePassword -> เช็ก approved -> signToken
-export const login = async(req: Request, res: Response, next: NextFunction) => {
+export const login = async (req: Request, res: Response, next: NextFunction) => {
     try{
         const { username, password } = req.body;
         if(!username || !password) {
@@ -40,7 +41,7 @@ export const login = async(req: Request, res: Response, next: NextFunction) => {
 }
 
 // TODO: hashPassword -> UserModel.create (approved = false)
-export const register = async(req: Request, res: Response, next: NextFunction) =>  {
+export const register = async (req: Request, res: Response, next: NextFunction) =>  {
     try {
         const { username, password, role } = req.body;
         if (!username || !password || !role) {
@@ -78,7 +79,7 @@ export const approveUser = async(req: Request, res: Response, next: NextFunction
     }
 }
 
-export const getAllUsers = async(_req: Request, res: Response, next: NextFunction) => {
+export const getAllUsers = async(req: Request, res: Response, next: NextFunction) => {
     try {
         const users = await UserModel.find().select("-password");
         return sendList(res, users);

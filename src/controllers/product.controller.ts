@@ -26,8 +26,9 @@ export const getProduct = async(req: Request, res: Response, next: NextFunction)
 // TODO: ProductModel.create({ ...req.body, image: req.file?.filename })
 export const createProduct = async(req: Request, res: Response, next: NextFunction) => {
     try {
-        const { name, price, description, image, stock } = req.body;
-        const product = await ProductModel.create({ name, price, description, image: image, stock});
+        const { name, price, description, stock } = req.body;
+        const imagePath = req.file?.filename;
+        const product = await ProductModel.create({ name, price, description, image: imagePath, stock});
         return sendJSON(res, 201, "product created successfully", product);
     } catch (error) {
         next(error);

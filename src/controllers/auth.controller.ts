@@ -5,8 +5,6 @@ import { signToken } from "../utils/jwt";
 
 import { UserModel } from "../models/user.model";
 
-
-// TODO: หา user -> comparePassword -> เช็ก approved -> signToken
 export const login = async (req: Request, res: Response, next: NextFunction) => {
     try{
         const { username, password } = req.body;
@@ -14,7 +12,6 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
             return sendJSON(res, 400, "missing required fields", null);
         }
         const user = await UserModel.findOne({username});
-        console.log("user", user);
         if(!user) {
             return sendJSON(res, 400, "invalid credentials", null);
         }
@@ -24,7 +21,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
         }
 
         if(!user.approved) {
-            return sendJSON(res, 400, "user not approved", null);
+            return sendJSON(res, 401, "user not approved", null);
         }
 
         return sendJSON(res, 200, "login successfully", {
@@ -40,7 +37,6 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
     }
 }
 
-// TODO: hashPassword -> UserModel.create (approved = false)
 export const register = async (req: Request, res: Response, next: NextFunction) =>  {
     try {
         const { username, password, role } = req.body;
@@ -68,7 +64,6 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
     }
 };
 
-// TODO: UserModel.findByIdAndUpdate(id, { approved: true })
 export const approveUser = async(req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;

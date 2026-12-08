@@ -24,7 +24,7 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
 
 export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction) {
   if (req.user?.role !== "admin") {
-    return sendJSON(res, 403, "forbidden", null);
+    return sendJSON(res, 401, "forbidden", null);
   }
   next();
 }
@@ -32,7 +32,7 @@ export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction
 
 export function requireUser(req: AuthRequest, res: Response, next: NextFunction) {
   if (req.user?.role !== "user") {
-    return sendJSON(res, 403, "forbidden", null);
+    return sendJSON(res, 401, "forbidden", null);
   }
   next();
 }

@@ -45,7 +45,7 @@ export const createOrder = async (req: AuthRequest, res: Response, next: NextFun
             if(!exists) {
                 return sendJSON(res, 400, "product not found", null);
             }
-            return sendJSON(res, 400, "ไม่สามารถเพิ่ม Order ได้", null);
+            return sendJSON(res, 400, "product is out of stock", null);
         }
 
         const order = await OrderModel.create({
